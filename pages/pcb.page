@@ -1,0 +1,80 @@
+pageType: content
+background: {type: solid, color: "$paper"}
+elements:
+  - {elementId: title, elementType: text, bounds: [70, 38, 900, 46], content: {style: "$title", text: "Jolie · монтажная схема PCB"}}
+  - {elementId: subtitle, elementType: text, bounds: [70, 90, 1100, 28], content: {style: "$subtitle", text: "XIAO ESP32-C3 · 4 сервопривода · гнёзда 1×3 на плате · вид со стороны компонентов"}}
+  - {elementId: board, elementType: shape, bounds: [70, 155, 1140, 570], shapeName: roundRect, adjustments: [12000], fill: {type: solid, color: "$board"}, border: {width: 2, color: "$boardEdge"}}
+  - {elementId: boardlabel, elementType: text, bounds: [95, 172, 300, 24], content: {style: "$small", text: "PCB · СТОРОНА ПАЙКИ ГНЁЗД"}}
+  - {elementId: order, elementType: text, bounds: [700, 172, 470, 24], content: {style: "$small", align: [right, top], text: "Разъёмы слева направо: LB → RB → LF → RF"}}
+
+  # Servo female headers
+  - {elementId: lbname, elementType: text, bounds: [195, 207, 150, 26], content: {style: "$label", align: [center, middle], text: "LB · задняя левая"}}
+  - {elementId: rbname, elementType: text, bounds: [405, 207, 150, 26], content: {style: "$label", align: [center, middle], text: "RB · задняя правая"}}
+  - {elementId: lfname, elementType: text, bounds: [615, 207, 150, 26], content: {style: "$label", align: [center, middle], text: "LF · передняя левая"}}
+  - {elementId: rfname, elementType: text, bounds: [825, 207, 150, 26], content: {style: "$label", align: [center, middle], text: "RF · передняя правая"}}
+  - {elementId: lb, elementType: shape, bounds: [200, 244, 140, 66], shapeName: rect, fill: {type: solid, color: "$socket"}}
+  - {elementId: rb, elementType: shape, bounds: [410, 244, 140, 66], shapeName: rect, fill: {type: solid, color: "$socket"}}
+  - {elementId: lf, elementType: shape, bounds: [620, 244, 140, 66], shapeName: rect, fill: {type: solid, color: "$socket"}}
+  - {elementId: rf, elementType: shape, bounds: [830, 244, 140, 66], shapeName: rect, fill: {type: solid, color: "$socket"}}
+  - {elementId: lbpins, elementType: text, bounds: [204, 254, 132, 45], content: {fontSize: 15, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "SIG   +5V   GND"}}
+  - {elementId: rbpins, elementType: text, bounds: [414, 254, 132, 45], content: {fontSize: 15, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "SIG   +5V   GND"}}
+  - {elementId: lfpins, elementType: text, bounds: [624, 254, 132, 45], content: {fontSize: 15, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "SIG   +5V   GND"}}
+  - {elementId: rfpins, elementType: text, bounds: [834, 254, 132, 45], content: {fontSize: 15, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "SIG   +5V   GND"}}
+  - {elementId: socketnote, elementType: text, bounds: [100, 340, 245, 55], content: {style: "$small", text: "Гнёздовые гребёнки («мама»)\nдля штекеров сервоприводов"}}
+
+  # Signal routes
+  - {elementId: siglb, elementType: line, bounds: [220, 310, 715, 50], viewBox: [715, 50], points: "0,0 0,20 715,20 715,50", curve: sharp, border: {width: 2, color: "$signal"}}
+  - {elementId: sigrb, elementType: line, bounds: [430, 310, 525, 76], viewBox: [525, 76], points: "0,0 0,38 525,38 525,76", curve: sharp, border: {width: 2, color: "$signal"}}
+  - {elementId: siglf, elementType: line, bounds: [640, 310, 335, 102], viewBox: [335, 102], points: "0,0 0,56 335,56 335,102", curve: sharp, border: {width: 2, color: "$signal"}}
+  - {elementId: sigrf, elementType: line, bounds: [850, 310, 145, 128], viewBox: [145, 128], points: "0,0 0,74 145,74 145,128", curve: sharp, border: {width: 2, color: "$signal"}}
+  - {elementId: siglabel1, elementType: text, bounds: [955, 348, 120, 22], content: {fontSize: 13, bold: true, color: "$signal", fontFamily: Arial, text: "D2 / GPIO4"}}
+  - {elementId: siglabel2, elementType: text, bounds: [955, 374, 120, 22], content: {fontSize: 13, bold: true, color: "$signal", fontFamily: Arial, text: "D3 / GPIO5"}}
+  - {elementId: siglabel3, elementType: text, bounds: [955, 400, 120, 22], content: {fontSize: 13, bold: true, color: "$signal", fontFamily: Arial, text: "D4 / GPIO6"}}
+  - {elementId: siglabel4, elementType: text, bounds: [955, 426, 120, 22], content: {fontSize: 13, bold: true, color: "$signal", fontFamily: Arial, text: "D5 / GPIO7"}}
+
+  # XIAO
+  - {elementId: xiao, elementType: shape, bounds: [1085, 310, 95, 255], shapeName: rect, fill: {type: solid, color: "$ink"}}
+  - {elementId: xiaousb, elementType: shape, bounds: [1105, 291, 55, 26], shapeName: rect, fill: {type: solid, color: "$metal"}, border: {width: 1, color: "$muted"}}
+  - {elementId: xiaoname, elementType: text, bounds: [1093, 344, 80, 75], content: {fontSize: 17, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "XIAO\nESP32-C3"}}
+  - {elementId: vusblabel, elementType: text, bounds: [1093, 454, 80, 26], content: {fontSize: 14, bold: true, color: "$red", fontFamily: Arial, align: [center, middle], text: "VUSB"}}
+  - {elementId: gndlabel, elementType: text, bounds: [1093, 514, 80, 26], content: {fontSize: 14, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "GND"}}
+
+  # Power input
+  - {elementId: power, elementType: shape, bounds: [105, 415, 160, 170], shapeName: rect, fill: {type: solid, color: "$paper"}, border: {width: 2, color: "$boardEdge"}}
+  - {elementId: powername, elementType: text, bounds: [118, 433, 134, 44], content: {style: "$label", align: [center, middle], text: "Входная\nгребёнка"}}
+  - {elementId: outplus, elementType: text, bounds: [118, 493, 134, 26], content: {fontSize: 16, bold: true, color: "$red", fontFamily: Arial, align: [center, middle], text: "OUT+ · 5V"}}
+  - {elementId: outminus, elementType: text, bounds: [118, 539, 134, 26], content: {fontSize: 16, bold: true, color: "$ground", fontFamily: Arial, align: [center, middle], text: "OUT− · GND"}}
+
+  # 5V rail and capacitor
+  - {elementId: redrail, elementType: line, bounds: [265, 489, 823, 1], viewBox: [823, 1], points: "0,0 823,0", curve: sharp, border: {width: 5, color: "$red"}}
+  - {elementId: redrailname, elementType: text, bounds: [300, 458, 300, 25], content: {fontSize: 15, bold: true, color: "$red", fontFamily: Arial, text: "Общая дорожка +5V приводов"}}
+  - {elementId: capplus, elementType: line, bounds: [390, 489, 1, 35], viewBox: [1, 35], points: "0,0 0,35", curve: sharp, border: {width: 3, color: "$red"}}
+  - {elementId: capbody, elementType: shape, bounds: [362, 524, 57, 70], shapeName: roundRect, adjustments: [10000], fill: {type: solid, color: "$ground"}}
+  - {elementId: captext, elementType: text, bounds: [367, 537, 47, 42], content: {fontSize: 14, bold: true, color: "$white", fontFamily: Arial, align: [center, middle], text: "C1\n+"}}
+  - {elementId: capminus, elementType: line, bounds: [390, 594, 1, 46], viewBox: [1, 46], points: "0,0 0,46", curve: sharp, border: {width: 3, color: "$ground"}}
+  - {elementId: capnote, elementType: text, bounds: [435, 535, 260, 60], content: {style: "$small", text: "C1 параллельно питанию:\n+ к +5V, − к GND"}}
+
+  # Jumper and VUSB
+  - {elementId: beforejumper, elementType: line, bounds: [695, 467, 120, 23], viewBox: [120, 23], points: "0,23 0,0 120,0", curve: sharp, border: {width: 4, color: "$red"}}
+  - {elementId: jumper, elementType: shape, bounds: [815, 447, 78, 42], shapeName: rect, fill: {type: solid, color: "$signal"}, border: {width: 2, color: "$ink"}}
+  - {elementId: jumpname, elementType: text, bounds: [820, 453, 68, 28], content: {fontSize: 15, bold: true, color: "$ink", fontFamily: Arial, align: [center, middle], text: "JP1"}}
+  - {elementId: afterjumper, elementType: line, bounds: [893, 467, 195, 1], viewBox: [195, 1], points: "0,0 195,0", curve: sharp, border: {width: 4, color: "$red"}}
+  - {elementId: jumpnote, elementType: text, bounds: [720, 500, 310, 32], content: {style: "$small", align: [center, middle], text: "Снятие JP1 разрывает только +5V → VUSB"}}
+
+  # Ground rail
+  - {elementId: groundrail, elementType: line, bounds: [265, 640, 823, 1], viewBox: [823, 1], points: "0,0 823,0", curve: sharp, border: {width: 5, color: "$ground"}}
+  - {elementId: groundfrominput, elementType: line, bounds: [185, 565, 80, 75], viewBox: [80, 75], points: "0,0 0,75 80,75", curve: sharp, border: {width: 4, color: "$ground"}}
+  - {elementId: groundtoxiao, elementType: line, bounds: [1088, 540, 45, 100], viewBox: [45, 100], points: "0,100 45,100 45,0", curve: sharp, border: {width: 4, color: "$ground"}}
+  - {elementId: groundname, elementType: text, bounds: [520, 653, 350, 26], content: {fontSize: 15, bold: true, color: "$ground", fontFamily: Arial, align: [center, middle], text: "Общая GND приводов и ESP32 · без разрыва"}}
+
+  # Servo rail branches note
+  - {elementId: railnote, elementType: text, bounds: [110, 690, 1030, 23], content: {style: "$small", text: "Контакты +5V и GND всех четырёх гнёзд припаяны к соответствующим общим дорожкам. SIG идёт только к своему GPIO."}}
+
+  # Footer legend
+  - {elementId: legendred, elementType: line, bounds: [75, 770, 55, 1], viewBox: [55, 1], points: "0,0 55,0", border: {width: 5, color: "$red"}}
+  - {elementId: legendredtext, elementType: text, bounds: [142, 758, 155, 28], content: {style: "$body", text: "+5V / питание"}}
+  - {elementId: legendgnd, elementType: line, bounds: [310, 770, 55, 1], viewBox: [55, 1], points: "0,0 55,0", border: {width: 5, color: "$ground"}}
+  - {elementId: legendgndtext, elementType: text, bounds: [377, 758, 150, 28], content: {style: "$body", text: "GND / земля"}}
+  - {elementId: legendsig, elementType: line, bounds: [535, 770, 55, 1], viewBox: [55, 1], points: "0,0 55,0", border: {width: 3, color: "$signal"}}
+  - {elementId: legendsigtext, elementType: text, bounds: [602, 758, 190, 28], content: {style: "$body", text: "SIG / управление"}}
+  - {elementId: warning, elementType: text, bounds: [75, 816, 1130, 50], content: {style: "$body", text: "Перед подачей питания прозвони +5V и GND: короткого замыкания быть не должно. Не подавай питание приводов на 3V3. Сигнальные, питающие и земляные контакты проверь по маркировке конкретных разъёмов."}}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Dog · BLE пульт</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main class="remote">
+    <header>
+      <div class="eyebrow">XIAO ESP32-C3 · BLUETOOTH LE</div>
+      <h1>Pet Dog</h1>
+      <p>Пульт робособаки без проводов</p>
+    </header>
+
+    <section class="connection">
+      <div class="status-row">
+        <span id="statusDot" class="dot"></span>
+        <span id="status">Не подключено</span>
+      </div>
+      <button id="connect" class="connect">Подключить PetDog-C3</button>
+      <p class="hint">Открой в Chrome на Mac. После прошивки USB можно отключить.</p>
+    </section>
+
+    <section class="commands" aria-label="Команды">
+      <button data-command="good"><span>01</span>Good boy</button>
+      <button data-command="sit"><span>02</span>Sit down</button>
+      <button data-command="lie"><span>03</span>Lie down</button>
+      <button data-command="stretch"><span>04</span>Stretch</button>
+      <button data-command="walk"><span>05</span>Walk</button>
+      <button data-command="dance"><span>06</span>Dance</button>
+    </section>
+
+    <button id="neutral" class="neutral" data-command="neutral">Вернуть лапы в нейтраль</button>
+    <p class="hint" style="margin-top:22px">Проверка каждой лапы отдельно:</p>
+    <section class="commands" aria-label="Проверка отдельных лап">
+      <button data-command="testfl">Пошевелить FL · передняя левая</button>
+      <button data-command="testfr">Пошевелить FR · передняя правая</button>
+      <button data-command="testbl">Пошевелить BL · задняя левая</button>
+      <button data-command="testbr">Пошевелить BR · задняя правая</button>
+    </section>
+    <p class="hint" style="margin-top:22px">Калибровка каждой лапы, шаг 3°. Настройки сохраняются автоматически.</p>
+    <section class="commands" aria-label="Калибровка передней левой лапы">
+      <button data-command="flforward">FL вперёд 3°</button>
+      <button data-command="flback">FL назад 3°</button>
+      <button data-command="flzero">Сбросить FL</button>
+    </section>
+    <section class="commands" aria-label="Калибровка передней правой лапы">
+      <button data-command="frforward">FR вперёд 3°</button>
+      <button data-command="frback">FR назад 3°</button>
+      <button data-command="frzero">Сбросить FR</button>
+    </section>
+    <section class="commands" aria-label="Калибровка задней левой лапы">
+      <button data-command="blforward">BL вперёд 3°</button>
+      <button data-command="blback">BL назад 3°</button>
+      <button data-command="blzero">Сбросить BL</button>
+    </section>
+    <section class="commands" aria-label="Калибровка задней правой лапы">
+      <button data-command="brforward">BR вперёд 3°</button>
+      <button data-command="brback">BR назад 3°</button>
+      <button data-command="brzero">Сбросить BR</button>
+    </section>
+    <pre id="log" aria-live="polite">Ожидание подключения…</pre>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

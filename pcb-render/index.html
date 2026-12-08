@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jolie PCB · 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#111a23;font-family:Arial,sans-serif}canvas{display:block}
+#title{position:fixed;left:24px;top:20px;color:#edf4ef;pointer-events:none;letter-spacing:.02em}
+#title strong{display:block;font-size:22px}#title span{display:block;margin-top:6px;font-size:13px;color:#aabdb3}
+#hint{position:fixed;right:20px;bottom:18px;padding:9px 12px;background:#17232bdd;border:1px solid #41554a;color:#b6c8bd;font-size:12px;pointer-events:none}
+#hud{display:none}
+</style>
+</head>
+<body>
+<div id="title"><strong>Jolie · Заводская Servo PCB</strong><span>20 × 80 мм · сверху вниз: FL/D2 · FR/D3 · BL/D4 · BR/D5</span></div>
+<div id="hint">Вращение — drag · масштаб — колесо</div>
+<div id="hud"></div>
+<script type="module" src="./src/scene.js"></script>
+</body>
+</html>

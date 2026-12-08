@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jolie — README</title>
+<style>
+:root { color-scheme: light; --bg:#f3f5f4; --paper:#fff; --text:#1d2923; --muted:#5d6d64; --line:#dce4df; --accent:#176343; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+main { max-width:1000px; margin:36px auto; padding:52px 64px; background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 40px #17352612; }
+h1,h2,h3 { line-height:1.25; color:#152b20; }
+h1 { margin-top:0; font-size:2.15rem; }
+h2 { margin-top:2.6rem; padding-bottom:.5rem; border-bottom:1px solid var(--line); font-size:1.55rem; }
+h3 { margin-top:2rem; font-size:1.18rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+img { display:block; max-width:100%; height:auto; margin:20px auto; border-radius:10px; }
+table { width:100%; border-collapse:collapse; margin:20px 0; font-size:.94rem; }
+th,td { padding:10px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:#edf3ef; }
+code { padding:.15em .35em; background:#eef2ef; border-radius:4px; font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+pre { overflow:auto; padding:18px; background:#14231b; color:#e9f2ec; border-radius:10px; }
+pre code { padding:0; background:none; color:inherit; }
+blockquote { margin:20px 0; padding:12px 18px; border-left:4px solid #d69f36; background:#fff8e8; color:#57471f; }
+li { margin:.3rem 0; }
+@media (max-width:760px) { main { margin:0; padding:28px 20px; border:0; border-radius:0; } table { display:block; overflow-x:auto; } }
+@media print { body { background:#fff; } main { max-width:none; margin:0; padding:0; border:0; box-shadow:none; } h2,h3,img,table,pre { break-inside:avoid; } a { color:inherit; } }
+</style>
+</head>
+<body><main><h1>Jolie — робособака на XIAO ESP32-C3</h1>
+<p>Jolie — четырёхлапая робособака с четырьмя сервоприводами, перепроектированным основанием, самодельной платой распределения питания и управлением через <strong>Bluetooth Low Energy</strong>. Пульт работает в браузере на Mac, а новые прошивки можно загружать по <strong>Wi‑Fi OTA</strong> без подключения USB-кабеля.</p>
+<p><strong>Голосовые команды, микрофон, камера и модуль распознавания речи в этой версии не используются.</strong></p>
+<p><img src="images/jolie.jpg" alt="Собранная робособака Jolie" style="max-width:620px;width:100%;"></p>
+<h2>1. Возможности</h2>
+<ul>
+<li>Анимации <strong>Good boy, Sit down, Lie down, Stretch, Walk и Dance</strong>.</li>
+<li>Возврат всех приводов в нейтральное положение <strong>90°</strong>.</li>
+<li>Отдельная проверка каждой лапы: FL, FR, BL и BR.</li>
+<li>Калибровка каждой лапы с шагом <strong>3°</strong> и сохранением поправки во flash-память ESP32.</li>
+<li>Bluetooth LE-пульт для Mac на базе Web Bluetooth.</li>
+<li>Обновление прошивки по Wi‑Fi через веб-интерфейс OTA.</li>
+<li>Съёмные разъёмы сервоприводов и контроллера.</li>
+<li>Джампер <strong>JP1</strong>, отключающий внешние 5 В от цепи <strong>VBUS/VUSB</strong> контроллера.</li>
+</ul>
+<h2>2. Авторство и отличия от исходного проекта</h2>
+<p>Проект основан на <strong><a href="https://github.com/TechTalkies/YouTube/tree/main/100%20Pet%20Dog">TechTalkies / 100 Pet Dog</a></strong>. Идея робособаки, исходная механическая конструкция и исходные анимации принадлежат авторам TechTalkies.</p>
+<p>Адаптация и доработки: <strong><a href="https://github.com/r00takaspin">r00takaspin</a></strong>.</p>
+<p>Основные изменения:</p>
+<ul>
+<li>XIAO ESP32-S3 Sense заменена на <strong>Seeed XIAO ESP32-C3</strong>.</li>
+<li>Голосовое управление полностью заменено на <strong>Bluetooth LE и веб-пульт</strong>.</li>
+<li>Добавлены Wi‑Fi OTA, проверка отдельных лап и сохраняемая калибровка.</li>
+<li>Изменена распиновка приводов и разработана собственная PCB.</li>
+<li><strong>Основание робота перепроектировано под другую геометрию сервоприводов.</strong></li>
+</ul>
+<h3>Перепроектированное основание</h3>
+<p>В этой версии нельзя без проверки использовать исходный <code>BodyLower.stl</code> из TechTalkies: у использованных сервоприводов крепёжные «ушки» расположены ниже, из-за чего корпус и крестовины не совпадали с штатными посадочными местами.</p>
+<p>Для Jolie балки крестовин основания опущены на <strong>2,3 мм с обеих сторон</strong>. Финальная модель:</p>
+<ul>
+<li><a href="hardware/BodyLower_B_D_minus_2p3mm_each_end.stl">BodyLower_B_D_minus_2p3mm_each_end.stl</a></li>
+</ul>
+<p>Остальные детали корпуса и лап берутся из исходного проекта TechTalkies, но перед печатью полного комплекта рекомендуется сначала проверить посадку одного сервопривода и крестовины в новом основании.</p>
+<h2>3. Комплектующие</h2>
+<p>Ссылки ведут на Ozon. У аналогов обязательно проверяй напряжение, размеры, шаг контактов и полярность.</p>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th style="text-align:right">Количество</th>
+<th>Что выбрать</th>
+<th>Ссылка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seeed XIAO ESP32-C3</td>
+<td style="text-align:right">1</td>
+<td>Вариант без камеры и микрофона</td>
+<td><a href="https://www.ozon.ru/product/modul-dlya-programmirovaniya-seeed-studio-xiao-esp32c3-1617757099/">Ozon</a></td>
+</tr>
+<tr>
+<td>Серводвигатель MG90S</td>
+<td style="text-align:right">4</td>
+<td>MG90S с совместимой геометрией корпуса</td>
+<td><a href="https://www.ozon.ru/product/servoprivod-mg90s-servo-mini-90-180-1290379515/">Ozon</a></td>
+</tr>
+<tr>
+<td>Повышающий преобразователь питания</td>
+<td style="text-align:right">1</td>
+<td>5 В, 2 А, зарядка 1S LiPo, USB Type-C</td>
+<td><a href="https://www.ozon.ru/product/2x-type-c-usb-5v-2a-povyshayushchiy-preobrazovatel-modul-pitaniya-diy-zaryadnoe-ustroystvo-2033592669/">Ozon</a></td>
+</tr>
+<tr>
+<td>Аккумулятор 1S LiPo</td>
+<td style="text-align:right">1</td>
+<td>3,7 В, с защитой; ёмкость и токоотдачу выбирать с учётом четырёх сервоприводов</td>
+<td><a href="https://www.ozon.ru/search/?text=LiPo+3.7V+1S+%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80+%D1%81+%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BE%D0%B9&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Электролитический конденсатор C1</td>
+<td style="text-align:right">1</td>
+<td><strong>470–1000 мкФ, не менее 6,3 В</strong></td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%BA%D0%BE%D0%BD%D0%B4%D0%B5%D0%BD%D1%81%D0%B0%D1%82%D0%BE%D1%80+1000+%D0%BC%D0%BA%D0%A4+10+%D0%92+%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Гнёздовые гребёнки 1×3</td>
+<td style="text-align:right">4</td>
+<td>Шаг <strong>2,54 мм</strong>, для съёмного подключения приводов</td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%B3%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BA%D0%B0+%D0%B3%D0%BD%D0%B5%D0%B7%D0%B4%D0%BE+1x3+2.54&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Гнёздовые гребёнки 1×7</td>
+<td style="text-align:right">2</td>
+<td>Шаг <strong>2,54 мм</strong>, для съёмной установки XIAO</td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%B3%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BA%D0%B0+%D0%B3%D0%BD%D0%B5%D0%B7%D0%B4%D0%BE+1x7+2.54&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Гнёздо питания 1×2</td>
+<td style="text-align:right">1</td>
+<td>Шаг <strong>2,54 мм</strong>, вход 5 В и GND</td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%B3%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BA%D0%B0+%D0%B3%D0%BD%D0%B5%D0%B7%D0%B4%D0%BE+1x2+2.54&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Штыревая гребёнка 1×2 и джампер</td>
+<td style="text-align:right">1</td>
+<td>Для JP1, шаг <strong>2,54 мм</strong></td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%B4%D0%B6%D0%B0%D0%BC%D0%BF%D0%B5%D1%80+2.54+%D0%B3%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BA%D0%B0+1x2&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Макетная плата</td>
+<td style="text-align:right">1</td>
+<td><strong>80 × 20 мм</strong>, для ручного варианта</td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%BC%D0%B0%D0%BA%D0%B5%D1%82%D0%BD%D0%B0%D1%8F+%D0%BF%D0%BB%D0%B0%D1%82%D0%B0+80x20+%D0%BC%D0%BC&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td>Многожильные лужёные провода</td>
+<td style="text-align:right">набор</td>
+<td>Красный и чёрный для питания, разноцветные для сигналов</td>
+<td><a href="https://www.ozon.ru/search/?text=%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE%D0%B6%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5+%D0%BB%D1%83%D0%B6%D0%B5%D0%BD%D1%8B%D0%B5+%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%B0+%D0%BD%D0%B0%D0%B1%D0%BE%D1%80&amp;from_global=true">Ozon</a></td>
+</tr>
+<tr>
+<td><strong>Саморезы M2</strong></td>
+<td style="text-align:right">набор</td>
+<td><strong>Обязательный крепёж</strong> для корпуса и платы; длину подбирать по толщине пластика, не допуская прохождения насквозь</td>
+<td><a href="https://www.ozon.ru/product/nabor-nikelirovannyh-samorezov-m2-iz-uglerodistoy-stali-s-nikelevym-pokrytiem-8-razmerov-4-20-mm-6319596625/">Ozon</a></td>
+</tr>
+</tbody>
+</table>
+<p>Дополнительно понадобятся припой, флюс, паяльник, кусачки, термоусадка или изоляция, мультиметр и USB-кабель для первичной прошивки.</p>
+<blockquote>
+<p>Четыре сервопривода нельзя питать от контакта <strong>3V3</strong> XIAO. Силовая линия 5 В должна идти от преобразователя. Заявленные 2 А преобразователя могут оказаться пределом при одновременной резкой нагрузке нескольких приводов — следи за просадками и нагревом.</p>
+</blockquote>
+<h2>4. Распиновка сервоприводов</h2>
+<p>Обозначения лап:</p>
+<ul>
+<li><strong>FL / LF</strong> — передняя левая;</li>
+<li><strong>FR / RF</strong> — передняя правая;</li>
+<li><strong>BL / LB</strong> — задняя левая;</li>
+<li><strong>BR / RB</strong> — задняя правая.</li>
+</ul>
+<p><strong>У самодельной макетной платы и заводской PCB разные порядок разъёмов и назначение сигналов.</strong> Это два отдельных варианта подключения; нельзя переносить распиновку одной платы на другую без изменения прошивки.</p>
+<h3>Самодельная макетная плата — текущая прошивка</h3>
+<p>Порядок слева направо: <strong>LB → RB → LF → RF</strong>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Позиция</th>
+<th>Лапа</th>
+<th>Сигнал XIAO</th>
+<th style="text-align:right">GPIO</th>
+<th>Направление в прошивке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>LB / BL — задняя левая</td>
+<td>D2</td>
+<td style="text-align:right">GPIO4</td>
+<td>Зеркальное</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>RB / BR — задняя правая</td>
+<td>D3</td>
+<td style="text-align:right">GPIO5</td>
+<td>Прямое</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>LF / FL — передняя левая</td>
+<td>D4</td>
+<td style="text-align:right">GPIO6</td>
+<td>Прямое</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>RF / FR — передняя правая</td>
+<td>D5</td>
+<td style="text-align:right">GPIO7</td>
+<td>Зеркальное</td>
+</tr>
+</tbody>
+</table>
+<h3>Заводская PCB — распиновка Gerber-архивов</h3>
+<p>Порядок сверху вниз от XIAO к C1: <strong>FL/D2 → FR/D3 → BL/D4 → BR/D5</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Разъём</th>
+<th>Лапа</th>
+<th>Сигнал XIAO</th>
+<th style="text-align:right">GPIO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>FL / LF — передняя левая</td>
+<td>D2</td>
+<td style="text-align:right">GPIO4</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>FR / RF — передняя правая</td>
+<td>D3</td>
+<td style="text-align:right">GPIO5</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>BL / LB — задняя левая</td>
+<td>D4</td>
+<td style="text-align:right">GPIO6</td>
+</tr>
+<tr>
+<td>J4</td>
+<td>BR / RB — задняя правая</td>
+<td>D5</td>
+<td style="text-align:right">GPIO7</td>
+</tr>
+</tbody>
+</table>
+<p>Зеркальное направление реализовано как <code>180 − angle</code>, чтобы противоположно установленные сервоприводы двигались согласованно. При переходе на заводскую PCB прошивку необходимо адаптировать под её таблицу сигналов.</p>
+<p>У каждого разъёма три контакта. На самодельной плате порядок указан в разделе 5; на заводской PCB — <strong>GND, +5 В, сигнал</strong> слева направо при виде сверху, USB расположен выше. Перед подключением проверь маркировку конкретного привода и платы.</p>
+<h2>5. Вариант A — самостоятельная пайка на макетной PCB</h2>
+<h3>Компоновка</h3>
+<p>На верхней стороне компоненты расположены в одну линию:</p>
+<pre><code class="language-text">Гнёздо 5V/GND → C1 → LB → RB → LF → RF → JP1 → XIAO ESP32-C3
+</code></pre>
+<p>Четыре разъёма приводов установлены <strong>вертикально относительно длинной стороны платы</strong>. Сверху в них вставляются «мамы» сервоприводов. GND развёрнут к противоположному краю разъёма.</p>
+<p><strong>Все перемычки, сигнальные провода и дорожки из припоя находятся на нижней стороне платы.</strong></p>
+<p><img src="soldering-render/soldering-3d-render.png" alt="Компоненты на верхней стороне макетной PCB" /></p>
+<h3>Линия +5 В</h3>
+<pre><code class="language-text">OUT+ преобразователя
+  → входная гребёнка +5 В
+  → плюс C1
+  → серебристая дорожка припоя через LB, RB, LF и RF
+  → разрыв JP1 сразу после RF
+  → красный провод
+  → VBUS/VUSB XIAO ESP32-C3
+</code></pre>
+<p>Серебристая дорожка 5 В заканчивается в районе последнего привода <strong>RF</strong>. Между дорожкой и красным проводом оставлен <strong>пустой разрыв без олова</strong> — это место JP1. Установленный джампер замыкает цепь, снятый — отключает внешние 5 В от VBUS/VUSB контроллера.</p>
+<h3>Линия GND</h3>
+<pre><code class="language-text">OUT− преобразователя
+  → входная гребёнка GND
+  → минус C1
+  → серебристая дорожка припоя через LB, RB, LF и RF
+  → чёрный провод
+  → GND XIAO ESP32-C3
+</code></pre>
+<p>Дорожки 5 В и GND идут раздельно и не пересекаются. Земля преобразователя, сервоприводов и контроллера общая. Джампера в цепи GND нет.</p>
+<h3>Сигнальные провода</h3>
+<pre><code class="language-text">LB → зелёный провод → D2 / GPIO4
+RB → зелёный провод → D3 / GPIO5
+LF → зелёный провод → D4 / GPIO6
+RF → зелёный провод → D5 / GPIO7
+</code></pre>
+<p>Каждый сигнал припаян к отдельному контакту гребёнки XIAO. Провода не должны касаться оголёнными участками соседних контактов или дорожек питания.</p>
+<p><img src="soldering-render/soldering-3d-render-bottom.png" alt="Нижняя сторона макетной PCB" /></p>
+<h3>Конденсатор C1</h3>
+<p>C1 подключается <strong>параллельно питанию</strong>, а не последовательно:</p>
+<ul>
+<li>плюс C1 — к шине <strong>+5 В</strong>;</li>
+<li>минус C1 — к шине <strong>GND</strong>;</li>
+<li>длинная ножка обычно обозначает плюс;</li>
+<li>полоса «−» на корпусе обозначает минус.</li>
+</ul>
+<p>Конденсатор сглаживает просадки при резком изменении нагрузки сервоприводов. Не превышай его рабочее напряжение и не путай полярность.</p>
+<h3>Порядок проверки перед включением</h3>
+<ol>
+<li>Прозвони <strong>+5 В ↔ GND</strong>: короткого замыкания быть не должно.</li>
+<li>Проверь, что дорожки 5 В и GND не соединены между собой припоем.</li>
+<li>Прозвони каждый сигнал от разъёма привода до нужного GPIO.</li>
+<li>Проверь, что у RF есть разрыв 5 В при снятом JP1 и цепь восстанавливается при установленном JP1.</li>
+<li>Без подключения PCB выставь на преобразователе выход около <strong>5,0–5,2 В</strong>.</li>
+<li>Для первой прошивки <strong>сними JP1</strong> и не подавай внешние 5 В на VBUS/VUSB одновременно с USB.</li>
+</ol>
+<h2>6. Вариант B — заводская печатная плата</h2>
+<p>Рендер ниже повторяет компоновку Gerber-архивов: плата <strong>20 × 80 мм</strong>, USB-C у верхнего края, четыре разъёма приводов <strong>FL/D2 → FR/D3 → BL/D4 → BR/D5</strong>, затем JP1, вход питания и C1. На плате показаны штыревые гребёнки 1×3: в них вставляются гнёздовые разъёмы сервоприводов.</p>
+<p><img src="pcb-render/pcb-3d-render.png" alt="3D-рендер заводской PCB по Gerber-архиву" /></p>
+<h3>Gerber-архивы для заказа</h3>
+<ul>
+<li><a href="hardware/xiao_servo_pcb_no_silk.zip">xiao_servo_pcb_no_silk.zip</a></li>
+<li><a href="hardware/xiao_servo_pcb.zip">xiao_servo_pcb.zip</a></li>
+</ul>
+<h3>Параметры заказа</h3>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Размер платы</td>
+<td><strong>20 × 80 мм</strong></td>
+</tr>
+<tr>
+<td>Слоёв</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Материал</td>
+<td>FR-4</td>
+</tr>
+<tr>
+<td>Толщина</td>
+<td><strong>1,5 мм</strong></td>
+</tr>
+<tr>
+<td>Медь</td>
+<td>35 мкм / 1 oz</td>
+</tr>
+<tr>
+<td>Маска</td>
+<td>Зелёная, с двух сторон</td>
+</tr>
+<tr>
+<td>Покрытие контактов</td>
+<td>HASL, свинцовое или бессвинцовое по наличию</td>
+</tr>
+<tr>
+<td>Крепёжные отверстия</td>
+<td><strong>4 × 2,5 мм, не металлизированные NPTH</strong></td>
+</tr>
+<tr>
+<td>Центры крепёжных отверстий</td>
+<td><strong>2,25 мм от каждого края</strong></td>
+</tr>
+<tr>
+<td>Шелкография</td>
+<td>Белая сверху для обычного архива; отсутствует в <code>no_silk</code></td>
+</tr>
+</tbody>
+</table>
+<p>При заказе загружай ZIP целиком, если производитель принимает Gerber-пакет. Проверь в онлайн-просмотрщике контур, четыре отверстия и оба медных слоя.</p>
+<h3>Монтаж заводской PCB</h3>
+<ol>
+<li>Установи штыревые гребёнки 1×3 для приводов <strong>FL/D2, FR/D3, BL/D4, BR/D5</strong> сверху вниз. Контакты каждой гребёнки слева направо: <strong>GND, +5 В, сигнал</strong>.</li>
+<li>Установи две гребёнки 1×7 под XIAO.</li>
+<li>Припаяй вход питания 5 В/GND, JP1 и конденсатор C1.</li>
+<li>Проверь +5 В ↔ GND мультиметром до установки контроллера и приводов.</li>
+<li>Вставь XIAO USB-C в доступную сторону, подключи приводы и ещё раз проверь порядок проводов.</li>
+</ol>
+<p>Гребёнки, джампер, C1 и XIAO устанавливаются самостоятельно, если монтаж компонентов отдельно не заказан у производителя.</p>
+<h3>Правило JP1 и USB</h3>
+<ul>
+<li><strong>USB для прошивки или отладки:</strong> JP1 снят, внешняя ветка VBUS/VUSB отключена.</li>
+<li><strong>Автономная работа от преобразователя:</strong> USB отключён, JP1 установлен.</li>
+<li>Не объединяй выход преобразователя с VBUS/VUSB при подключённом USB.</li>
+</ul>
+<h2>7. Прошивка</h2>
+<p>Исходники находятся в <a href="firmware/pet_dog_ble"><code>firmware/pet_dog_ble</code></a>.</p>
+<p>Перед сборкой:</p>
+<ol>
+<li>Скопируй <code>secrets.example.h</code> как <code>secrets.h</code>.</li>
+<li>Укажи название и пароль своей сети Wi‑Fi 2,4 ГГц.</li>
+<li>Задай отдельный логин и пароль для OTA.</li>
+<li>Не публикуй <code>secrets.h</code> в Git.</li>
+</ol>
+<p>Нужны Arduino CLI, Arduino core ESP32 и плата <strong>XIAO ESP32-C3</strong>. Из-за одновременного использования BLE, Wi‑Fi и OTA выбирается схема разделов <strong>Minimal SPIFFS (1.9 MB APP with OTA)</strong>.</p>
+<pre><code class="language-bash">arduino-cli compile \
+  --fqbn esp32:esp32:XIAO_ESP32C3:PartitionScheme=min_spiffs \
+  firmware/pet_dog_ble
+</code></pre>
+<p>Первичная загрузка по USB:</p>
+<pre><code class="language-bash">arduino-cli upload \
+  --fqbn esp32:esp32:XIAO_ESP32C3:PartitionScheme=min_spiffs \
+  --port /dev/cu.usbmodem1101 \
+  firmware/pet_dog_ble
+</code></pre>
+<p>Имя USB-порта на твоём компьютере может отличаться.</p>
+<h2>8. Bluetooth LE-пульт</h2>
+<p>Исходники пульта находятся в <a href="remote"><code>remote</code></a>.</p>
+<pre><code class="language-bash">cd remote
+npm install
+npm run dev
+</code></pre>
+<p>Открой адрес из терминала в <strong>Chrome на Mac</strong>, нажми <strong>«Подключить PetDog-C3»</strong> и выбери устройство <code>PetDog-C3</code>.</p>
+<p>Web Bluetooth требует совместимый браузер и безопасный контекст: <code>localhost</code> или HTTPS. Пульт позволяет запускать анимации, возвращать лапы в нейтраль, проверять каждую лапу и менять калибровку.</p>
+<h2>9. Обновление по Wi‑Fi OTA</h2>
+<p>После первичной USB-прошивки контроллер подключается к Wi‑Fi и публикует страницу обновления:</p>
+<pre><code class="language-text">http://IP-АДРЕС-ESP32/update
+</code></pre>
+<p>IP-адрес можно узнать в Serial Monitor или на корневой странице контроллера. ESP32-C3 и Mac должны находиться в одной сети. Для загрузки выбирай собранный <code>.bin</code>; не выключай питание во время обновления.</p>
+<h2>10. Структура репозитория</h2>
+<pre><code class="language-text">firmware/pet_dog_ble/       прошивка XIAO ESP32-C3
+remote/                    Bluetooth LE веб-пульт
+hardware/                  Gerber ZIP и перепроектированное основание STL
+soldering-render/          3D-инструкция ручной пайки макетной PCB
+pcb-render/                3D-рендер заводской PCB
+pcb-preview/               двумерная схема PCB
+pages/                     исходник страницы схемы
+</code></pre>
+<p>Перед подачей питания ещё раз сверь фактическую пайку с изображениями и таблицей GPIO: визуализация помогает сборке, но не заменяет прозвонку мультиметром.</p>
+</main></body>
+</html>

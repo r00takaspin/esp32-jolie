@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jolie · инструкция пайки 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9eeeb;font-family:Arial,sans-serif}canvas{display:block}
+#title{position:fixed;left:24px;top:20px;color:#17211b;pointer-events:none}#title strong{display:block;font-size:22px}#title span{display:block;margin-top:6px;font-size:13px;color:#526159}
+#views{position:fixed;left:24px;top:82px;display:flex;gap:8px}button{border:1px solid #9eaea3;background:#f5f7f3;color:#26332b;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:12px}button:hover{background:#fff}
+#hint{position:fixed;right:20px;bottom:18px;padding:9px 12px;background:#f5f7f3dd;border:1px solid #b9c7bd;color:#526159;font-size:12px;pointer-events:none}#hud{display:none}
+</style>
+</head>
+<body>
+<div id="title"><strong>Jolie · ручная пайка PCB</strong><span>5V/GND → C1 → LB/RB/LF/RF → JP1 → ESP32 · все перемычки снизу</span></div>
+<div id="views"><button id="top-view">Компоненты сверху</button><button id="bottom-view">Пайка снизу</button></div>
+<div id="hint">Вращение — drag · масштаб — колесо</div>
+<div id="hud"></div>
+<script type="module" src="./src/scene.js"></script>
+</body>
+</html>

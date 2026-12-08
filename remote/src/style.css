@@ -1,0 +1,30 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17211c;
+  background: #eef0e8;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px; }
+.remote { width: min(680px, 100%); }
+.eyebrow { font-size: 11px; letter-spacing: .18em; font-weight: 750; color: #607064; }
+h1 { margin: 10px 0 0; font-size: clamp(44px, 9vw, 74px); letter-spacing: -.055em; line-height: .95; }
+header p { margin: 14px 0 28px; color: #607064; }
+.connection { background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 12px 35px #23352b0c; }
+.status-row { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 650; margin-bottom: 16px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #a3aaa5; }
+.dot.online { background: #24a368; box-shadow: 0 0 0 5px #24a36816; }
+.dot.busy { background: #e8a329; }
+button { font: inherit; cursor: pointer; border: 0; transition: transform .15s, background .15s, opacity .15s; }
+button:hover:not(:disabled) { transform: translateY(-2px); }
+button:disabled { cursor: not-allowed; opacity: .42; }
+.connect { width: 100%; padding: 15px 20px; border-radius: 12px; color: white; background: #176b47; font-weight: 700; }
+.connect:hover:not(:disabled) { background: #105536; }
+.hint { margin: 12px 2px 0; font-size: 12px; color: #7b847e; }
+.commands { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 12px; }
+.commands button { padding: 20px; text-align: left; border-radius: 16px; background: #fff; color: #1a2b20; font-size: 18px; font-weight: 720; box-shadow: 0 5px 20px #23352b08; }
+.commands button span { display: block; color: #8b968e; font-size: 10px; letter-spacing: .15em; margin-bottom: 12px; }
+.commands button:hover:not(:disabled) { background: #dff0e5; }
+.neutral { width: 100%; background: transparent; border: 1px solid #bdc6bf; color: #526258; border-radius: 14px; padding: 13px; }
+#log { min-height: 92px; max-height: 170px; overflow: auto; white-space: pre-wrap; font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace; color: #657168; padding: 18px 4px 0; }
+@media (max-width: 520px) { body { padding: 22px 16px; } .commands { grid-template-columns: 1fr; } }
