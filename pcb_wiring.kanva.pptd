@@ -1,0 +1,24 @@
+version: v2
+title: Jolie — монтажная схема PCB
+size: [1280, 900]
+theme:
+  colors:
+    ink: "#17211B"
+    muted: "#607067"
+    paper: "#F5F7F3"
+    board: "#DDEADF"
+    boardEdge: "#668B72"
+    red: "#D94A3D"
+    ground: "#28322C"
+    signal: "#C88A22"
+    socket: "#26302A"
+    metal: "#D7DCD8"
+    white: "#FFFFFF"
+  textStyles:
+    title: {fontSize: 34, bold: true, color: "$ink", fontFamily: Arial}
+    subtitle: {fontSize: 17, color: "$muted", fontFamily: Arial}
+    label: {fontSize: 16, bold: true, color: "$ink", fontFamily: Arial}
+    body: {fontSize: 15, color: "$ink", fontFamily: Arial, lineHeight: 1.3}
+    small: {fontSize: 13, color: "$muted", fontFamily: Arial, lineHeight: 1.25}
+pages:
+  - pages/pcb.page
