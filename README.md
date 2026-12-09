@@ -41,9 +41,10 @@ Jolie — четырёхлапая робособака с четырьмя се
 
 - [BodyLower_B_D_minus_2p3mm_width_plus_2p2mm_each_side.stl](hardware/BodyLower_B_D_minus_2p3mm_width_plus_2p2mm_each_side.stl) — чаша, ширина **58,6 → 63,0 мм**;
 - [BodyTop_width_plus_2p2mm_each_side.stl](hardware/BodyTop_width_plus_2p2mm_each_side.stl) — верхняя крышка, ширина **62,6 → 67,0 мм**;
-- [BodyPlate_width_plus_2p2mm_each_side.stl](hardware/BodyPlate_width_plus_2p2mm_each_side.stl) — крепёжная пластина, ширина **45,6 → 50,0 мм**.
-
-Прежняя версия чаши без расширения сохранена как [BodyLower_B_D_minus_2p3mm_each_end.stl](hardware/BodyLower_B_D_minus_2p3mm_each_end.stl).
+- [BodyPlate_width_plus_2p2mm_each_side.stl](hardware/BodyPlate_width_plus_2p2mm_each_side.stl) — крепёжная пластина, ширина **45,6 → 50,0 мм**;
+- [EarL.stl](hardware/EarL.stl) — левое ухо, исходная деталь TechTalkies;
+- [EarR.stl](hardware/EarR.stl) — правое ухо, исходная деталь TechTalkies;
+- [Limb x4.stl](hardware/Limb%20x4.stl) — лапа, исходная деталь TechTalkies, **печатать 4 штуки**.
 
 ![Чаша, крышка и крепёжная пластина до и после расширения](hardware/body-width-before-after.png)
 
