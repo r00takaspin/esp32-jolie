@@ -35,6 +35,7 @@ class RxCallbacks : public BLECharacteristicCallbacks {
     String value = characteristic->getValue().c_str();
     value.trim();
     if (value.length() > 0) {
+      if (value.equalsIgnoreCase("stop")) servo_request_stop();
       pendingCommand = value;
       commandPending = true;
     }
@@ -50,7 +51,7 @@ void bleSend(const String &message) {
 }
 
 void printCommands() {
-  bleSend("READY: good, sit, lie, stretch, walk, dance, neutral");
+  bleSend("READY: good, sit, stand, lie, stretch, walk, back, left, right, dance, stop, neutral");
 }
 
 void setup() {
@@ -84,7 +85,7 @@ void setup() {
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   httpServer.on("/", []() {
-    String page = "<h1>PetDog-C3 · SERVO TEST v2</h1><p>Wi-Fi: " + WiFi.localIP().toString() +
+    String page = "<h1>PetDog-C3 · SERVO TEST v2</h1><p>Firmware: stand-fix-v8</p><p>Wi-Fi: " + WiFi.localIP().toString() +
                   "</p><p><a href='/test'>Запустить FL → FR → BL → BR</a></p>" +
                   "<p><a href='/update'>OTA firmware update</a></p>";
     httpServer.send(200, "text/html; charset=utf-8", page);
@@ -114,20 +115,31 @@ void loop() {
   command.toLowerCase();
   command.trim();
 
+  servo_clear_stop();
   bleSend("RUN: " + command);
-  if (command == "good" || command == "good boy") {
+  if (command == "stop") {
+    // The interpolation loop has already exited; keep holding the current pose.
+  } else if (command == "good" || command == "good boy") {
     anim_good_boy();
   } else if (command == "sit" || command == "sit down") {
     anim_sit_down();
+  } else if (command == "stand" || command == "stand up") {
+    anim_stand_up();
   } else if (command == "lie" || command == "lie down") {
     anim_lie_down();
   } else if (command == "stretch") {
     anim_stretch();
   } else if (command == "walk") {
     anim_walk();
+  } else if (command == "back") {
+    anim_back_up();
+  } else if (command == "left") {
+    anim_turn_left();
+  } else if (command == "right") {
+    anim_turn_right();
   } else if (command == "dance") {
     anim_dance();
-  } else if (command == "neutral" || command == "stop") {
+  } else if (command == "neutral") {
     servo_all_neutral();
   } else if (command == "testfl") {
     servo_test_leg(LEG_FL);

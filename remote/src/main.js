@@ -21,7 +21,9 @@ function updateUi() {
   statusDot.classList.toggle('online', connected);
   statusDot.classList.toggle('busy', connected && busy);
   connectButton.textContent = connected ? 'Отключить' : 'Подключить PetDog-C3';
-  commandButtons.forEach(button => { button.disabled = !connected || busy; });
+  commandButtons.forEach(button => {
+    button.disabled = !connected || (busy && button.dataset.command !== 'stop');
+  });
 }
 
 function onNotification(event) {
@@ -74,7 +76,7 @@ async function connect() {
 }
 
 async function sendCommand(command) {
-  if (!rxCharacteristic || busy) return;
+  if (!rxCharacteristic || (busy && command !== 'stop')) return;
   try {
     await rxCharacteristic.writeValueWithoutResponse(new TextEncoder().encode(command + '\n'));
     log('Отправлено: ' + command);

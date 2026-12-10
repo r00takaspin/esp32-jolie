@@ -24,10 +24,16 @@ static void set_fr(int deg) { cur.fr = deg; servo_set_angle(SERVO_FR_CH, 180 - d
 static void set_bl(int deg) { cur.bl = deg; servo_set_angle(SERVO_BL_CH, 180 - deg + trims[LEG_BL]); }
 static void set_br(int deg) { cur.br = deg; servo_set_angle(SERVO_BR_CH, deg + trims[LEG_BR]); }
 
-static void ease_to(legs_t to, int duration_ms) {
+static volatile bool stop_requested = false;
+
+void servo_request_stop() { stop_requested = true; }
+void servo_clear_stop() { stop_requested = false; }
+
+static bool ease_to_impl(legs_t to, int duration_ms) {
   legs_t from = cur;
   const int steps = 20;
   for (int i = 0; i <= steps; i++) {
+    if (stop_requested) return false;
     float t = (float)i / steps;
     float e = t * t * (3.0f - 2.0f * t);
     set_fl(from.fl + (int)((to.fl - from.fl) * e));
@@ -36,7 +42,11 @@ static void ease_to(legs_t to, int duration_ms) {
     set_br(from.br + (int)((to.br - from.br) * e));
     delay(duration_ms / steps);
   }
+  return !stop_requested;
 }
+
+// Every animation exits immediately at the next interpolation step after stop.
+#define ease_to(...) do { if (!ease_to_impl(__VA_ARGS__)) return; } while (0)
 
 static void reset_to_neutral() {
   ease_to({90, 90, 90, 90}, 500);
@@ -144,17 +154,55 @@ void anim_stretch() {
 
 void anim_walk() {
   reset_to_neutral();
-  legs_t stance = {100, 100, 80, 80};
-  ease_to(stance, 600); delay(300);
-  for (int i = 0; i < 8; i++) {
-    ease_to({130, 130, 80, 80}, 250);
-    ease_to({130, 130, 60, 60}, 250); delay(80);
-    ease_to({70, 70, 60, 60}, 250);
-    ease_to({70, 70, 110, 110}, 250); delay(80);
+
+  // Safe shuffle: start from a level neutral stance, not a forward lean.
+  // More energetic asymmetric shuffle with steering correction.
+  for (int i = 0; i < 4; i++) {
+    ease_to({108, 112, 108, 112}, 450);  // stronger planted power stroke
+    delay(70);
+    ease_to({70, 70, 108, 112}, 200);    // fast front recovery, rear supports
+    ease_to({70, 70, 70, 70}, 200);      // fast rear recovery, front supports
+    delay(70);
   }
-  ease_to(stance, 400);
-  ease_to({90, 90, 90, 90}, 500); delay(200);
-  pwm_off_all();
+
+  ease_to({90, 90, 90, 90}, 600);
+  delay(200);
+  // Keep PWM enabled so the dog remains standing after the command.
+}
+
+void anim_stand_up() {
+  // Unfold all four legs together. Intermediate front/rear angles here
+  // previously lifted the front of the body and tipped the dog backwards.
+  ease_to({90, 90, 90, 90}, 1200);
+}
+
+void anim_back_up() {
+  reset_to_neutral();
+  for (int i = 0; i < 4; i++) {
+    ease_to({100, 100, 90, 90}, 450);
+    ease_to({100, 100, 80, 80}, 450);
+    ease_to({80, 80, 80, 80}, 450);
+    ease_to({80, 80, 100, 100}, 450);
+  }
+  ease_to({90, 90, 90, 90}, 500);
+}
+
+void anim_turn_left() {
+  reset_to_neutral();
+  for (int i = 0; i < 3; i++) {
+    ease_to({90, 112, 90, 112}, 450);  // right side drives, left supports
+    ease_to({90, 70, 90, 70}, 220);    // right side returns
+  }
+  ease_to({90, 90, 90, 90}, 500);
+}
+
+void anim_turn_right() {
+  reset_to_neutral();
+  for (int i = 0; i < 3; i++) {
+    ease_to({112, 90, 112, 90}, 450);  // left side drives, right supports
+    ease_to({70, 90, 70, 90}, 220);    // left side returns
+  }
+  ease_to({90, 90, 90, 90}, 500);
 }
 
 void anim_dance() {
