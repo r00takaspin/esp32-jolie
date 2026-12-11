@@ -51,7 +51,7 @@ void bleSend(const String &message) {
 }
 
 void printCommands() {
-  bleSend("READY: good, sit, stand, lie, stretch, walk, back, left, right, dance, stop, neutral");
+  bleSend("READY: good, sit, stand, lie, stretch, bow, walk, back, left, right, dance, stop, neutral");
 }
 
 void setup() {
@@ -85,7 +85,7 @@ void setup() {
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   httpServer.on("/", []() {
-    String page = "<h1>PetDog-C3 · SERVO TEST v2</h1><p>Firmware: sit-stand-fix-v28</p><p>Wi-Fi: " + WiFi.localIP().toString() +
+    String page = "<h1>PetDog-C3 · SERVO TEST v2</h1><p>Firmware: bow-forward-v31</p><p>Wi-Fi: " + WiFi.localIP().toString() +
                   "</p><p><a href='/test'>Запустить FL → FR → BL → BR</a></p>" +
                   "<p><a href='/update'>OTA firmware update</a></p>";
     httpServer.send(200, "text/html; charset=utf-8", page);
@@ -129,6 +129,8 @@ void loop() {
     anim_lie_down();
   } else if (command == "stretch") {
     anim_stretch();
+  } else if (command == "bow") {
+    anim_bow();
   } else if (command == "walk") {
     anim_walk();
   } else if (command == "back") {

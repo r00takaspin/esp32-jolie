@@ -152,6 +152,20 @@ void anim_stretch() {
   pwm_off_all();
 }
 
+void anim_bow() {
+  reset_to_neutral();
+  ease_to({35, 35, 60, 60}, 700);
+  delay(200);
+  for (int i = 0; i < 3; i++) {
+    ease_to({25, 45, 50, 70}, 300);
+    ease_to({45, 25, 70, 50}, 300);
+  }
+  ease_to({35, 35, 60, 60}, 300);
+  delay(300);
+  ease_to({35, 35, 90, 90}, 200);
+  ease_to({90, 90, 90, 90}, 700);
+}
+
 void anim_walk() {
   reset_to_neutral();
 

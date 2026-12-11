@@ -32,6 +32,7 @@ void anim_good_boy();
 void anim_sit_down();
 void anim_lie_down();
 void anim_stretch();
+void anim_bow();
 void anim_walk();
 void anim_stand_up();
 void anim_back_up();
