@@ -171,9 +171,15 @@ void anim_walk() {
 }
 
 void anim_stand_up() {
-  // Unfold all four legs together. Intermediate front/rear angles here
-  // previously lifted the front of the body and tipped the dog backwards.
-  ease_to({90, 90, 90, 90}, 1200);
+  if (cur.bl > 105 && cur.fl < 120) {
+    ease_to({90, 90, 45, 135}, 2000);
+    delay(200);
+    ease_to({90, 90, 45, 45}, 2000);
+    delay(300);
+    ease_to({90, 90, 90, 90}, 1000);
+    return;
+  }
+  ease_to({90, 90, 90, 90}, 1000);
 }
 
 void anim_back_up() {

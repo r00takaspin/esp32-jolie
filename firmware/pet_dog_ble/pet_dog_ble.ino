@@ -85,7 +85,7 @@ void setup() {
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   httpServer.on("/", []() {
-    String page = "<h1>PetDog-C3 · SERVO TEST v2</h1><p>Firmware: stand-fix-v8</p><p>Wi-Fi: " + WiFi.localIP().toString() +
+    String page = "<h1>PetDog-C3 · SERVO TEST v2</h1><p>Firmware: sit-stand-fix-v28</p><p>Wi-Fi: " + WiFi.localIP().toString() +
                   "</p><p><a href='/test'>Запустить FL → FR → BL → BR</a></p>" +
                   "<p><a href='/update'>OTA firmware update</a></p>";
     httpServer.send(200, "text/html; charset=utf-8", page);
